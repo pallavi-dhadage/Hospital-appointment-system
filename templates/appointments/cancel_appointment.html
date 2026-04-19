@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h1 class="h3 mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Cancel Appointment
+                    </h1>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="bi bi-calendar-x text-danger" style="font-size: 4rem;"></i>
+                        </div>
+                        <h2 class="h4 mb-3">Confirm Cancellation</h2>
+                        <p class="text-muted">Are you sure you want to cancel this appointment?</p>
+                    </div>
+                    
+                    <!-- Appointment Details Card -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-muted mb-2">
+                                        <i class="bi bi-person-badge me-1"></i>Doctor
+                                    </h6>
+                                    <p class="mb-0">
+                                        <strong>Dr. {{ appointment.doctor.user.get_full_name }}</strong><br>
+                                        <small class="text-muted">{{ appointment.doctor.specialization }}</small>
+                                    </p>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <h6 class="fw-bold text-muted mb-2">
+                                        <i class="bi bi-calendar-date me-1"></i>Date & Time
+                                    </h6>
+                                    <p class="mb-0">
+                                        <strong>{{ appointment.appointment_date|date:"F j, Y" }}</strong><br>
+                                        <small class="text-muted">{{ appointment.appointment_date|date:"l" }} at {{ appointment.appointment_time|time:"g:i A" }}</small>
+                                    </p>
+                                </div>
+                            </div>
+                            {% if appointment.reason %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h6 class="fw-bold text-muted mb-2">
+                                        <i class="bi bi-chat-text me-1"></i>Reason for Visit
+                                    </h6>
+                                    <p class="mb-0">{{ appointment.reason }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Cancellation Policy -->
+                    <div class="alert alert-warning">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-info-circle me-3" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h6 class="alert-heading mb-2">Cancellation Policy</h6>
+                                <p class="mb-0 small">
+                                    • Free cancellation up to 24 hours before appointment<br>
+                                    • Late cancellations may incur a fee<br>
+                                    • Past appointments cannot be cancelled
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Confirmation Form -->
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="d-flex flex-wrap gap-3 justify-content-center">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-x-circle me-2"></i>Yes, Cancel Appointment
+                            </button>
+                            <a href="{% url 'patient_history' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-arrow-left me-2"></i>No, Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <p class="text-muted small mb-0">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Your appointment history will be updated immediately after cancellation.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title h6 mb-3">
+                        <i class="bi bi-question-circle me-2"></i>Need Help?
+                    </h5>
+                    <p class="card-text small text-muted mb-0">
+                        If you're experiencing issues or need to reschedule instead of cancel, 
+                        please contact our support team at <strong>(555) 123-4567</strong> or 
+                        <a href="mailto:support@hospital.com">email us</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Hero Carousel -->
+        <div id="heroCarousel" class="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            
+            <div class="carousel-inner rounded-3">
+                <!-- Slide 1: Expert Doctors -->
+                <div class="carousel-item active">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-4 rounded">
+                        <h2 class="display-5 fw-bold">Expert Medical Care</h2>
+                        <p class="lead">Book appointments with board-certified specialists across 20+ medical fields. Our doctors provide personalized care with years of experience.</p>
+                        <a href="{% url 'doctor_list' %}" class="btn btn-primary btn-lg mt-3">
+                            <i class="bi bi-people me-2"></i>View Our Doctors
+                        </a>
+                    </div>
+                    <div class="carousel-background" style="
+                        height: 400px;
+                        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                                    url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+                        background-size: cover;
+                        background-position: center;
+                    "></div>
+                </div>
+                
+                <!-- Slide 2: Easy Scheduling -->
+                <div class="carousel-item">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-4 rounded">
+                        <h2 class="display-5 fw-bold">Easy Online Scheduling</h2>
+                        <p class="lead">Book, reschedule, or cancel appointments 24/7 from any device. Real-time availability ensures you get the slot that works for you.</p>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'book_appointment' %}" class="btn btn-success btn-lg mt-3">
+                            <i class="bi bi-calendar-plus me-2"></i>Book Appointment Now
+                        </a>
+                        {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-success btn-lg mt-3">
+                            <i class="bi bi-person-plus me-2"></i>Register to Book
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="carousel-background" style="
+                        height: 400px;
+                        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                                    url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+                        background-size: cover;
+                        background-position: center;
+                    "></div>
+                </div>
+                
+                <!-- Slide 3: Email Reminders -->
+                <div class="carousel-item">
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 p-4 rounded">
+                        <h2 class="display-5 fw-bold">Never Miss an Appointment</h2>
+                        <p class="lead">Automatic email reminders sent 24 hours before your appointment. Stay informed and prepared for your healthcare visits.</p>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'patient_history' %}" class="btn btn-info btn-lg mt-3">
+                            <i class="bi bi-clock-history me-2"></i>View My Appointments
+                        </a>
+                        {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-info btn-lg mt-3">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to See History
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="carousel-background" style="
+                        height: 400px;
+                        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                                    url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+                        background-size: cover;
+                        background-position: center;
+                    "></div>
+                </div>
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 card-hover text-center">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-shield-check text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="card-title">Secure & Private</h3>
+                        <p class="card-text">Your medical information is protected with bank-level encryption and HIPAA-compliant security measures.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 card-hover text-center">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-phone text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="card-title">Mobile Friendly</h3>
+                        <p class="card-text">Access your appointments from any device. Our responsive design works perfectly on phones, tablets, and desktops.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 card-hover text-center">
+                    <div class="card-body">
+                        <div class="feature-icon mb-3">
+                            <i class="bi bi-headset text-info" style="font-size: 3rem;"></i>
+                        </div>
+                        <h3 class="card-title">24/7 Support</h3>
+                        <p class="card-text">Need help? Our support team is available around the clock to assist with booking, cancellations, or technical issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action -->
+        <div class="text-center mt-5 p-5 bg-primary bg-opacity-10 rounded-3">
+            <h2 class="display-6 fw-bold mb-4">Ready to Take Control of Your Healthcare?</h2>
+            <p class="lead mb-4">Join thousands of patients who manage their appointments effortlessly with our system.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                {% if user.is_authenticated %}
+                <a href="{% url 'book_appointment' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-calendar-plus me-2"></i>Book New Appointment
+                </a>
+                <a href="{% url 'doctor_list' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-people me-2"></i>Browse Doctors
+                </a>
+                {% else %}
+                <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-person-plus me-2"></i>Create Free Account
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Existing Account
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

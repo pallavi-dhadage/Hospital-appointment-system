@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'doctor_list' %}">Doctors</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Availability</li>
+                </ol>
+            </nav>
+            
+            <div class="d-flex align-items-center mb-4">
+                <div class="flex-shrink-0">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                        <i class="bi bi-person-badge text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-4">
+                    <h1 class="display-6 fw-bold mb-1">Dr. {{ doctor.user.get_full_name }}</h1>
+                    <p class="lead text-muted mb-0">{{ doctor.specialization }}</p>
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        <span class="text-muted">
+                            <i class="bi bi-telephone me-1"></i>{{ doctor.phone }}
+                        </span>
+                        <span class="text-muted">
+                            <i class="bi bi-envelope me-1"></i>{{ doctor.email }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-calendar-week me-2"></i>Available Time Slots (Next 30 Days)
+                    </h2>
+                </div>
+                <div class="card-body">
+                    {% if available_slots %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Day</th>
+                                    <th scope="col">Available Times</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for date_obj, times in available_slots.items %}
+                                <tr>
+                                    <td class="fw-bold">{{ date_obj|date:"F j, Y" }}</td>
+                                    <td>{{ date_obj|date:"l" }}</td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            {% for time_obj in times %}
+                                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                                                {{ time_obj|time:"g:i A" }}
+                                            </span>
+                                            {% endfor %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'book_appointment' %}?doctor={{ doctor.id }}&date={{ date_obj|date:'Y-m-d' }}" 
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-calendar-plus me-1"></i>Book
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-info-circle me-3" style="font-size: 2rem;"></i>
+                            <div>
+                                <h4 class="alert-heading">No Available Slots</h4>
+                                <p class="mb-0">
+                                    Dr. {{ doctor.user.get_full_name }} has no available appointment slots 
+                                    for the next 30 days. Please check back later or consider booking with 
+                                    another specialist.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">
+                        <i class="bi bi-info-circle me-2"></i>Booking Information
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-3">
+                            <i class="bi bi-clock text-primary me-2"></i>
+                            <strong>Slot Duration:</strong> 30 minutes
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-calendar-check text-primary me-2"></i>
+                            <strong>Booking Window:</strong> Next 30 days
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-envelope text-primary me-2"></i>
+                            <strong>Reminders:</strong> Email sent 24 hours before appointment
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-x-circle text-primary me-2"></i>
+                            <strong>Cancellation:</strong> Free up to 24 hours before
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 class="h5 mb-3">Ready to Book?</h3>
+                    <p class="text-muted mb-4">Select a date from the table or book with any available time.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'book_appointment' %}?doctor={{ doctor.id }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-calendar-plus me-2"></i>Book Appointment Now
+                        </a>
+                        <a href="{% url 'doctor_list' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Doctors List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

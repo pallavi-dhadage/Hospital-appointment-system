@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h3 mb-0">
+                        <i class="bi bi-calendar-plus me-2"></i>Book New Appointment
+                    </h1>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        
+                        {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                            <p class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Doctor Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.doctor.id_for_label }}" class="form-label fw-bold">
+                                <i class="bi bi-person-badge me-1"></i>Select Doctor
+                            </label>
+                            <select name="{{ form.doctor.name }}" id="{{ form.doctor.id_for_label }}" 
+                                    class="form-select {% if form.doctor.errors %}is-invalid{% endif %}">
+                                <option value="">Choose a doctor...</option>
+                                {% for doctor in form.doctor.field.queryset %}
+                                <option value="{{ doctor.id }}" 
+                                        {% if form.doctor.value|stringformat:"s" == doctor.id|stringformat:"s" %}selected{% endif %}>
+                                    Dr. {{ doctor.user.get_full_name }} - {{ doctor.specialization }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            {% if form.doctor.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.doctor.errors %}
+                                <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Can't find your doctor? <a href="{% url 'doctor_list' %}">Browse all doctors</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Appointment Date Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.appointment_date.id_for_label }}" class="form-label fw-bold">
+                                <i class="bi bi-calendar-date me-1"></i>Appointment Date
+                            </label>
+                            <input type="date" name="{{ form.appointment_date.name }}" 
+                                   id="{{ form.appointment_date.id_for_label }}"
+                                   class="form-control {% if form.appointment_date.errors %}is-invalid{% endif %}"
+                                   value="{{ form.appointment_date.value|default:'' }}">
+                            {% if form.appointment_date.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.appointment_date.errors %}
+                                <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Select a future date. Appointments cannot be booked for past dates.
+                            </div>
+                        </div>
+                        
+                        <!-- Appointment Time Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.appointment_time.id_for_label }}" class="form-label fw-bold">
+                                <i class="bi bi-clock me-1"></i>Appointment Time
+                            </label>
+                            <input type="time" name="{{ form.appointment_time.name }}" 
+                                   id="{{ form.appointment_time.id_for_label }}"
+                                   class="form-control {% if form.appointment_time.errors %}is-invalid{% endif %}"
+                                   value="{{ form.appointment_time.value|default:'' }}">
+                            {% if form.appointment_time.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.appointment_time.errors %}
+                                <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Select a time during the doctor's availability hours (typically 9 AM - 5 PM).
+                            </div>
+                        </div>
+                        
+                        <!-- Reason Field -->
+                        <div class="mb-4">
+                            <label for="{{ form.reason.id_for_label }}" class="form-label fw-bold">
+                                <i class="bi bi-chat-text me-1"></i>Reason for Visit
+                            </label>
+                            <textarea name="{{ form.reason.name }}" 
+                                      id="{{ form.reason.id_for_label }}"
+                                      class="form-control {% if form.reason.errors %}is-invalid{% endif %}"
+                                      rows="3"
+                                      placeholder="Briefly describe the reason for your appointment (optional)">{{ form.reason.value|default:'' }}</textarea>
+                            {% if form.reason.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.reason.errors %}
+                                <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="form-text">
+                                Optional. This helps the doctor prepare for your visit.
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="d-flex flex-wrap gap-3 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-calendar-check me-2"></i>Book Appointment
+                            </button>
+                            <a href="{% url 'patient_history' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </a>
+                            <a href="{% url 'doctor_list' %}" class="btn btn-outline-primary ms-auto">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Doctors
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-info-circle me-2"></i>Important Information
+                            </h6>
+                            <ul class="list-unstyled text-muted small mb-0">
+                                <li><i class="bi bi-check-circle me-1"></i>Appointments are confirmed immediately</li>
+                                <li><i class="bi bi-check-circle me-1"></i>Email reminder sent 24 hours before</li>
+                                <li><i class="bi bi-check-circle me-1"></i>Free cancellation up to 24 hours prior</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-telephone me-2"></i>Need Help?
+                            </h6>
+                            <p class="text-muted small mb-0">
+                                Call our support team at <strong>(555) 123-4567</strong> or 
+                                <a href="mailto:support@hospital.com">email us</a> for assistance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set minimum date to today
+        const dateInput = document.getElementById('{{ form.appointment_date.id_for_label }}');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+        
+        // Set default time to next available hour
+        const timeInput = document.getElementById('{{ form.appointment_time.id_for_label }}');
+        const now = new Date();
+        const nextHour = new Date(now.getTime() + 60 * 60 * 1000);
+        const nextHourStr = nextHour.getHours().toString().padStart(2, '0') + ':00';
+        
+        if (!timeInput.value) {
+            timeInput.value = nextHourStr;
+        }
+        
+        // Add form validation feedback
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            let isValid = true;
+            
+            // Check required fields
+            const requiredFields = ['doctor', 'appointment_date', 'appointment_time'];
+            requiredFields.forEach(function(fieldName) {
+                const field = document.getElementById('id_' + fieldName);
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                event.preventDefault();
+                alert('Please fill in all required fields.');
+            }
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

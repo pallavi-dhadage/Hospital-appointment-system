@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">My Appointment History</h1>
+            <p class="lead text-muted">View and manage all your past and upcoming appointments.</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-clock-history me-2"></i>All Appointments
+                    </h2>
+                </div>
+                <div class="card-body">
+                    {% if appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Doctor</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Time</th>
+                                    <th scope="col">Reason</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in appointments %}
+                                <tr class="{% if appt.status == 'cancelled' %}table-danger{% elif appt.status == 'completed' %}table-success{% elif appt.appointment_date < today %}table-secondary{% endif %}">
+                                    <td>
+                                        <strong>Dr. {{ appt.doctor.user.get_full_name }}</strong><br>
+                                        <small class="text-muted">{{ appt.doctor.specialization }}</small>
+                                    </td>
+                                    <td>
+                                        <strong>{{ appt.appointment_date|date:"M d, Y" }}</strong><br>
+                                        <small class="text-muted">{{ appt.appointment_date|date:"l" }}</small>
+                                    </td>
+                                    <td>
+                                        <strong>{{ appt.appointment_time|time:"g:i A" }}</strong>
+                                    </td>
+                                    <td>
+                                        {% if appt.reason %}
+                                        <span class="text-truncate" style="max-width: 200px; display: inline-block;" title="{{ appt.reason }}">
+                                            {{ appt.reason|truncatechars:50 }}
+                                        </span>
+                                        {% else %}
+                                        <span class="text-muted">No reason provided</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if appt.status == 'confirmed' %}
+                                        <span class="badge bg-success">Confirmed</span>
+                                        {% elif appt.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                        {% elif appt.status == 'cancelled' %}
+                                        <span class="badge bg-danger">Cancelled</span>
+                                        {% elif appt.status == 'completed' %}
+                                        <span class="badge bg-info">Completed</span>
+                                        {% endif %}
+                                        {% if appt.appointment_date < today %}
+                                        <br><small class="text-muted">Past appointment</small>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if appt.status != 'cancelled' and appt.appointment_date >= today %}
+                                        <a href="{% url 'cancel_appointment' appt.id %}" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-x-circle me-1"></i>Cancel
+                                        </a>
+                                        {% elif appt.status == 'cancelled' %}
+                                        <span class="text-muted small">Cancelled</span>
+                                        {% elif appt.appointment_date < today %}
+                                        <span class="text-muted small">Completed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+                        </div>
+                        <h3 class="h4 mb-3">No Appointments Found</h3>
+                        <p class="text-muted mb-4">You haven't booked any appointments yet. Start by browsing our doctors.</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <a href="{% url 'doctor_list' %}" class="btn btn-primary">
+                                <i class="bi bi-people me-2"></i>Browse Doctors
+                            </a>
+                            <a href="{% url 'book_appointment' %}" class="btn btn-outline-primary">
+                                <i class="bi bi-calendar-plus me-2"></i>Book Appointment
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-info-circle me-2"></i>Legend
+                            </h6>
+                            <div class="d-flex flex-wrap gap-3">
+                                <span class="badge bg-success">Confirmed</span>
+                                <span class="badge bg-warning text-dark">Pending</span>
+                                <span class="badge bg-danger">Cancelled</span>
+                                <span class="badge bg-info">Completed</span>
+                                <span class="badge bg-secondary">Past</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-calendar-check me-2"></i>Quick Actions
+                            </h6>
+                            <div class="d-flex flex-wrap gap-2 justify-content-md-end">
+                                <a href="{% url 'book_appointment' %}" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-calendar-plus me-1"></i>New Appointment
+                                </a>
+                                <a href="{% url 'doctor_list' %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-people me-1"></i>View Doctors
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

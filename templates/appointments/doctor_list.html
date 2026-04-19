@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-3">Our Medical Specialists</h1>
+            <p class="lead text-muted">Book appointments with board-certified doctors across various specialties. Click "View Availability" to see open slots.</p>
+        </div>
+    </div>
+    
+    {% if doctors %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for doctor in doctors %}
+        <div class="col">
+            <div class="card h-100 card-hover">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="bi bi-person-badge text-primary" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h3 class="card-title h5 mb-1">Dr. {{ doctor.user.get_full_name }}</h3>
+                            <span class="badge bg-primary">{{ doctor.specialization }}</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2">
+                            <i class="bi bi-telephone me-2 text-muted"></i>
+                            <span class="text-muted">{{ doctor.phone }}</span>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope me-2 text-muted"></i>
+                            <span class="text-muted">{{ doctor.email }}</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-person me-2 text-muted"></i>
+                            <span class="text-muted">{{ doctor.user.first_name }} {{ doctor.user.last_name }}</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'doctor_availability' doctor.id %}" class="btn btn-outline-primary">
+                            <i class="bi bi-calendar-week me-1"></i>View Availability
+                        </a>
+                        <a href="{% url 'book_appointment' %}?doctor={{ doctor.id }}" class="btn btn-primary">
+                            <i class="bi bi-calendar-plus me-1"></i>Book Appointment
+                        </a>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-top-0 pt-0">
+                    <small class="text-muted">
+                        <i class="bi bi-clock-history me-1"></i>Available slots updated daily
+                    </small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-info-circle me-3" style="font-size: 2rem;"></i>
+                    <div>
+                        <h4 class="alert-heading">No Doctors Available</h4>
+                        <p class="mb-0">There are currently no doctors registered in the system. Please check back later or contact administration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Call to Action -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light border-0">
+                <div class="card-body text-center p-5">
+                    <h2 class="card-title h3 mb-3">Need Help Choosing a Doctor?</h2>
+                    <p class="card-text mb-4">Our patient care team can help you find the right specialist for your needs.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-house me-1"></i>Return Home
+                        </a>
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'book_appointment' %}" class="btn btn-primary">
+                            <i class="bi bi-calendar-plus me-1"></i>Book with Any Doctor
+                        </a>
+                        {% else %}
+                        <a href="{% url 'register' %}" class="btn btn-primary">
+                            <i class="bi bi-person-plus me-1"></i>Register to Book
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
